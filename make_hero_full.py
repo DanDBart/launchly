@@ -25,11 +25,12 @@ layer[oy:oy+mh,ox:ox+mw]=np.array(ms); mask[oy:oy+mh,ox:ox+mw]=m
 out=bg*(1-mask[...,None])+layer*mask[...,None]
 # navy tint + gradients
 navy=np.array([15,42,74.])
-out=out*0.72+navy*0.28
+t=(0.55*(1-mask)+0.32*mask)[...,None]
+out=out*(1-t)+navy*t
 x=np.linspace(0,1,W)[None,:]; y=np.linspace(0,1,H)[:,None]
-left_g=np.clip(1-x/0.6,0,1)**1.2*0.92
-edge=np.clip(1-y/0.12,0,1)**1.5*0.85+np.clip((y-0.88)/0.12,0,1)**1.5*0.85
+left_g=np.clip(1-x/0.78,0,1)**1.0*0.95
+edge=np.clip(1-y/0.22,0,1)**1.3*0.9+np.clip((y-0.78)/0.22,0,1)**1.3*0.9
 a=np.clip(left_g+edge,0,1)[...,None]
 out=out*(1-a)+navy*a
-Image.fromarray(out.clip(0,255).astype('uint8')).save('hero-full.jpg',quality=86)
-Image.open('hero-full.jpg').resize((1300,600)).save('prev3.png')
+Image.fromarray(out.clip(0,255).astype('uint8')).save('hero-full2.jpg',quality=86)
+Image.open('hero-full2.jpg').resize((1300,600)).save('prev3.png')
